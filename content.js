@@ -1,7 +1,16 @@
 (() => {
+  // When the extension reloads, old content scripts keep running with stale state.
+  // Disable any previous instance before setting up the new one.
+  if (window.__h2aCleanup) window.__h2aCleanup();
+
   // Strip hash fragment so URL keys are consistent
   const pageUrl = location.origin + location.pathname + location.search;
   let isEnabled = false;
+
+  window.__h2aCleanup = () => {
+    isEnabled = false;
+    removeSavePopup();
+  };
 
   // ── Helpers ──
 
@@ -369,9 +378,7 @@
     try {
       // Check if this tab is disabled
       const enabled = await msg({ type: "checkEnabled" });
-      if (enabled === false) {
-        isEnabled = false;
-      }
+      isEnabled = (enabled === true);
 
       const highlights = await msg({ type: "getHighlights", url: pageUrl });
       if (highlights && highlights.length > 0) {
