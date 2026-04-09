@@ -1,0 +1,15 @@
+mark.page-highlighter-mark {
+  background-color: #4f6f52;
+  color: #fff;
+  border-radius: 2px;
+  padding: 0 2px;
+  cursor: pointer;
+}
+
+mark.page-highlighter-mark:hover {
+  background-color: #3d5940;
+}
+
+mark.page-highlighter-mark.page-highlighter-temp {
+  background-color: #7a9f7d;
+}

@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 240px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 13px; color: #333; background: #fff;
+    }
+    .header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 14px 16px; border-bottom: 1px solid #eee;
+    }
+    .header img { width: 28px; height: 28px; border-radius: 6px; }
+    .header-text { flex: 1; }
+    .header-text h1 { font-size: 14px; font-weight: 700; line-height: 1.2; }
+    .header-text span { font-size: 11px; color: #999; }
+
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid #eee;
+    }
+    .toggle-label { font-size: 13px; font-weight: 500; }
+    .toggle-status { font-size: 11px; color: #999; margin-top: 1px; }
+
+    /* Toggle switch */
+    .switch {
+      position: relative; width: 40px; height: 22px; flex-shrink: 0;
+    }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute; inset: 0; cursor: pointer;
+      background: #ccc; border-radius: 22px; transition: 0.2s;
+    }
+    .slider::before {
+      content: ""; position: absolute;
+      width: 16px; height: 16px; left: 3px; bottom: 3px;
+      background: #fff; border-radius: 50%; transition: 0.2s;
+    }
+    input:checked + .slider { background: #4f6f52; }
+    input:checked + .slider::before { transform: translateX(18px); }
+
+    .actions { padding: 10px 16px 14px; }
+    .sidebar-btn {
+      width: 100%; padding: 8px; background: #4f6f52;
+      border: none; border-radius: 6px; font-size: 13px;
+      font-weight: 600; cursor: pointer; color: #fff;
+      font-family: inherit;
+    }
+    .sidebar-btn:hover { background: #3d5940; }
+    .sidebar-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <img src="icons/icon48.png" alt="icon">
+    <div class="header-text">
+      <h1>Highlight2Agent</h1>
+      <span>v2.0</span>
+    </div>
+  </div>
+
+  <div class="toggle-row">
+    <div>
+      <div class="toggle-label">Highlighting</div>
+      <div class="toggle-status" id="status-text">Disabled on this tab</div>
+    </div>
+    <label class="switch">
+      <input type="checkbox" id="toggle">
+      <span class="slider"></span>
+    </label>
+  </div>
+
+  <div class="actions">
+    <button class="sidebar-btn" id="open-sidebar">Open Sidebar</button>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
